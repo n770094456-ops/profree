@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
+        .login-container { padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
+        h1 { margin-bottom: 20px; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        .error { color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>تسجيل دخول المدير</h1>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="اسم المستخدم (admin)" required>
+            <input type="password" id="password" placeholder="كلمة المرور (admin)" required>
+            <button type="submit">دخول</button>
+            <p id="error-message" class="error" style="display:none;"></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-message');
+
+            // مصادقة بسيطة للجانب العميل
+            if (username === 'admin' && password === 'admin') {
+                // في تطبيق حقيقي، سيتم التحقق من الخادم
+                sessionStorage.setItem('isAuthenticated', 'true');
+                sessionStorage.setItem('adminUser', 'admin');
+                window.location.href = 'add_product.html';
+            } else {
+                errorMsg.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
